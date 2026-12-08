@@ -829,3 +829,24 @@ a.more-item__title:hover {
 		transform: none;
 	}
 }
+
+/* ---------- Density lens (case-study images, js/density-lens.js) ---------- */
+.density-lens {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 50;
+	border-radius: 50%;
+	border: 2px solid var(--white);
+	box-shadow: 0 0 0 1px var(--border-default);
+	background-color: var(--surface-card);
+	background-repeat: no-repeat;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 150ms ease-out;
+	will-change: transform;
+}
+
+.density-lens.is-visible {
+	opacity: 1;
+}
