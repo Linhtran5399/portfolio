@@ -9,7 +9,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
-	<link rel="stylesheet" href="../css/styles.css?v=20261210">
+	<link rel="stylesheet" href="../css/styles.css?v=20261210b">
 	<link rel="stylesheet" href="../css/cs-pa-insurance.css">
 	<script>
 		// Only on the first page of a visit, and only when JS can take it away again.
@@ -19,7 +19,7 @@
 				if (sessionStorage.getItem('lt-intro')) return;
 			} catch (e) {}
 			d.classList.add('is-loading');
-			setTimeout(function () { d.classList.remove('is-loading'); }, 6000);
+			setTimeout(function () { d.classList.remove('is-loading'); }, 10000);
 		})();
 	</script>
 </head>
@@ -606,7 +606,7 @@
 			});
 		})();
 	</script>
-	<script src="../js/loading.js?v=20261210" defer></script>
+	<script src="../js/loading.js?v=20261210b" defer></script>
 	<script src="../js/density-lens.js" defer></script>
 </body>
 </html>
