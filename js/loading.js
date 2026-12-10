@@ -89,6 +89,7 @@
 	function finish() {
 		if (!root.classList.contains('is-loading')) return;
 		root.classList.remove('is-loading');
+		stopMark();
 		markSeen();
 		startReveal();
 		window.setTimeout(function () {
@@ -114,10 +115,69 @@
 		return;
 	}
 
+	/* ---------- Mark: morphing card + typed caption ---------- */
+
+	// Each step: aspect label, card size, then the gradient centre → middle → edge.
+	var STEPS = [
+		{ r: '1:1', w: 96, h: 96, c: ['#ffc49a', '#b49cf5', '#6a5ee0'] },
+		{ r: '9:16', w: 90, h: 160, c: ['#ffd3ec', '#9fa6f2', '#3d7fdc'] },
+		{ r: '5:4', w: 150, h: 120, c: ['#e8c8ee', '#c9a6d6', '#a27b9a'] },
+		{ r: '16:9', w: 176, h: 100, c: ['#a9aef2', '#c49ac0', '#d27466'] },
+		{ r: '4:5', w: 176, h: 220, c: ['#9fb2f6', '#a8c2d8', '#7fc35c'] },
+		{ r: '4:5', w: 176, h: 220, c: ['#c6e8d0', '#c9b4bc', '#c27c96'] },
+		{ r: '1:1', w: 116, h: 116, c: ['#dff0a2', '#ee9ee2', '#5a1414'] },
+		{ r: '1:1', w: 90, h: 90, c: ['#ffc49a', '#a98cf2', '#1c1f3a'] }
+	];
+	var GLYPHS = ['\\', ']', '#', '>', '<', '+', '['];
+	var STEP_MS = 650;
+	var TYPE_MS = 55;
+
+	var timers = [];
+	function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+	function stopMark() { (timers || []).forEach(window.clearTimeout); timers = []; }
+
+	function runMark() {
+		if (!preloader) return;
+		var ratio = preloader.querySelector('.preloader__ratio');
+		var glyph = preloader.querySelector('.preloader__glyph');
+		var text = preloader.querySelector('.preloader__text');
+		var phrase = (text && text.getAttribute('data-text')) || '';
+		var i = 0;
+
+		function apply(step) {
+			preloader.style.setProperty('--ld-w', step.w + 'px');
+			preloader.style.setProperty('--ld-h', step.h + 'px');
+			preloader.style.setProperty('--ld-c1', step.c[0]);
+			preloader.style.setProperty('--ld-c2', step.c[1]);
+			preloader.style.setProperty('--ld-c3', step.c[2]);
+			if (ratio) ratio.textContent = step.r;
+		}
+
+		function tick() {
+			apply(STEPS[i % STEPS.length]);
+			if (glyph) glyph.textContent = GLYPHS[i % GLYPHS.length];
+			i += 1;
+			later(tick, STEP_MS);
+		}
+
+		function type(n) {
+			if (!text) return;
+			text.textContent = phrase.slice(0, n);
+			if (n < phrase.length) later(function () { type(n + 1); }, TYPE_MS);
+			else later(function () { text.classList.remove('is-typing'); }, 400);
+		}
+
+		if (text) {
+			text.classList.add('is-typing');
+			type(0);
+		}
+		tick();
+	}
+
 	var started = Date.now();
-	// Long enough to read one burst of the mark, and never longer than MAX_WAIT.
-	var MIN_VISIBLE = 900;
-	var MAX_WAIT = 3500;
+	// Long enough to type the caption and see a few shapes, never longer than MAX_WAIT.
+	var MIN_VISIBLE = 2600;
+	var MAX_WAIT = 4500;
 	var done = false;
 
 	function complete() {
@@ -126,6 +186,8 @@
 		var waited = Date.now() - started;
 		window.setTimeout(finish, Math.max(0, MIN_VISIBLE - waited));
 	}
+
+	runMark();
 
 	if (document.readyState === 'complete') complete();
 	else window.addEventListener('load', complete);

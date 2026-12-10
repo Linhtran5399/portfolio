@@ -9,7 +9,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
-	<link rel="stylesheet" href="../css/styles.css?v=20261208">
+	<link rel="stylesheet" href="../css/styles.css?v=20261210">
 	<link rel="stylesheet" href="../css/cs-nami-insurance.css">
 	<script>
 		// Only on the first page of a visit, and only when JS can take it away again.
@@ -25,16 +25,15 @@
 </head>
 <body>
 	<div class="preloader" id="preloader" aria-hidden="true">
-		<div class="preloader__shapes">
-			<span class="preloader__shape preloader__shape--tri"></span>
-			<span class="preloader__shape preloader__shape--core"></span>
-			<span class="preloader__shape preloader__shape--cir"></span>
+		<div class="preloader__frame">
+			<span class="preloader__guide preloader__guide--top"></span>
+			<span class="preloader__guide preloader__guide--bottom"></span>
+			<span class="preloader__guide preloader__guide--left"></span>
+			<span class="preloader__guide preloader__guide--right"></span>
+			<span class="preloader__ratio">1:1</span>
+			<div class="preloader__card"></div>
+			<p class="preloader__caption"><span class="preloader__glyph">\</span><span class="preloader__text" data-text="Created by Linh Tran">Created by Linh Tran</span></p>
 		</div>
-		<p class="preloader__caption">
-			<span>Warming up the pixels…</span>
-			<span>Pouring the matcha…</span>
-			<span>Lining up the polaroids…</span>
-		</p>
 	</div>
 
 	<header class="topnav">
@@ -811,7 +810,7 @@
 			slots.forEach(function (slot) { io.observe(slot.querySelector('video')); });
 		})();
 	</script>
-	<script src="../js/loading.js" defer></script>
+	<script src="../js/loading.js?v=20261210" defer></script>
 	<script src="../js/density-lens.js" defer></script>
 </body>
 </html>
