@@ -129,8 +129,8 @@
 		{ r: '1:1', w: 90, h: 90, c: ['#ffc49a', '#a98cf2', '#1c1f3a'] }
 	];
 	var GLYPHS = ['\\', ']', '#', '>', '<', '+', '['];
-	var STEP_MS = 650;
-	var TYPE_MS = 55;
+	var STEP_MS = 1000;
+	var TYPE_MS = 90;
 
 	var timers = [];
 	function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
@@ -176,8 +176,8 @@
 
 	var started = Date.now();
 	// Long enough to type the caption and see a few shapes, never longer than MAX_WAIT.
-	var MIN_VISIBLE = 2600;
-	var MAX_WAIT = 4500;
+	var MIN_VISIBLE = 5000;
+	var MAX_WAIT = 8000;
 	var done = false;
 
 	function complete() {

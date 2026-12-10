@@ -728,7 +728,7 @@ a.more-item__title:hover {
 	--ld-w: 96px;
 	--ld-h: 96px;
 	--ld-ease: cubic-bezier(0.65, 0, 0.35, 1);
-	--ld-morph: 0.55s;
+	--ld-morph: 0.8s;
 	--ld-line: var(--border-default);
 	overflow: hidden;
 	background: var(--surface-card);
