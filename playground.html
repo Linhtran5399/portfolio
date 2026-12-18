@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Playground — Linh Tran</title>
+	<meta name="description" content="Side projects by Linh Tran: personal tools, non-profit work, and repos where I test new ways of designing and building.">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁︎</text></svg>">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+	<link rel="stylesheet" href="css/styles.css?v=20261218">
+	<link rel="stylesheet" href="css/playground.css?v=20261218">
+	<script>
+		// Only on the first page of a visit, and only when JS can take it away again.
+		(function () {
+			var d = document.documentElement;
+			try {
+				if (sessionStorage.getItem('lt-intro')) return;
+			} catch (e) {}
+			d.classList.add('is-loading');
+			setTimeout(function () { d.classList.remove('is-loading'); }, 10000);
+		})();
+	</script>
+</head>
+<body>
+	<div class="preloader" id="preloader" aria-hidden="true">
+		<div class="preloader__frame">
+			<span class="preloader__guide preloader__guide--top"></span>
+			<span class="preloader__guide preloader__guide--bottom"></span>
+			<span class="preloader__guide preloader__guide--left"></span>
+			<span class="preloader__guide preloader__guide--right"></span>
+			<span class="preloader__ratio">1:1</span>
+			<div class="preloader__card"></div>
+			<p class="preloader__caption"><span class="preloader__glyph">\</span><span class="preloader__text" data-text="Created by Linh Tran">Created by Linh Tran</span></p>
+		</div>
+	</div>
+
+	<header class="topnav">
+		<a class="topnav__title" href="index.html">Linh Tran •︎ Product designer + Researcher</a>
+		<nav class="topnav__links" aria-label="Main">
+			<a href="index.html">Work</a>
+			<a href="playground.html" aria-current="page">Playground</a>
+			<a href="about.html">About</a>
+			<a href="https://drive.google.com/file/d/1SiFD5hRRn5Zo-m3cfYQbiUqQp8fXPkqI/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+		</nav>
+		<span class="topnav__side" aria-hidden="true"></span>
+	</header>
+
+	<main>
+		<section class="wrap hero pg-hero">
+			<div class="pg-hero__text">
+				<h1 class="hero__heading serif">
+					Playground,<br>
+					where I build things
+					<span class="accent">outside the brief.</span>
+				</h1>
+				<p class="pg-hero__lead">Personal tools I use every day, design time I give to non-profits, and repos where I test new ways of working before they reach a real product.</p>
+			</div>
+			<ul class="timeline pg-shelves" aria-label="Shelves">
+				<li><span class="timeline__years">01</span><span class="timeline__company">Personal projects</span><span class="timeline__role" data-count="personal">4 projects</span></li>
+				<li><span class="timeline__years">02</span><span class="timeline__company">Non-profit</span><span class="timeline__role" data-count="nonprofit">Open slot</span></li>
+				<li><span class="timeline__years">03</span><span class="timeline__company">Testing repos</span><span class="timeline__role" data-count="testing">2 repos</span></li>
+			</ul>
+		</section>
+
+		<section class="wrap pg-list" id="projects" aria-labelledby="projects-title">
+			<div class="pg-toolbar">
+				<h2 class="section-title serif pg-toolbar__title" id="projects-title">All <span class="accent">projects</span></h2>
+				<div class="pg-filters" role="group" aria-label="Filter projects" hidden>
+					<button type="button" class="pg-filter" data-filter="all" aria-pressed="true">All</button>
+					<button type="button" class="pg-filter" data-filter="personal" aria-pressed="false">Personal</button>
+					<button type="button" class="pg-filter" data-filter="nonprofit" aria-pressed="false">Non-profit</button>
+					<button type="button" class="pg-filter" data-filter="testing" aria-pressed="false">Testing</button>
+				</div>
+				<p class="pg-count" aria-live="polite" id="pg-count">7 projects</p>
+			</div>
+
+			<ul class="pg-grid">
+				<li class="pg-card pg-card--featured" data-category="testing">
+					<div class="pg-cover pg-cover--blue" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">R/OS</span>
+							<span class="pg-cover__path">linhtran5399 / Research-OS-skill</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--blue">Testing repo</span><span class="tag tag--latest">Latest</span>Dec 2026</p>
+						<h3 class="pg-card__title serif">Research OS skill</h3>
+						<p class="pg-card__desc">A Claude skill that packages how I run user research: framing the question, planning sessions, and turning notes into decisions. I test it on real projects before I trust it.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">Python · Claude skill</span>
+							<span class="pg-link pg-link--muted">Private repo</span>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card" data-category="personal">
+					<div class="pg-cover pg-cover--orange" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">汉字</span>
+							<span class="pg-cover__path">chineselearning-kohl.vercel.app</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--orange">Personal</span>Nov 2026</p>
+						<h3 class="pg-card__title serif">Mỗi ngày một chút — Chinese to HSK 3</h3>
+						<p class="pg-card__desc">A small daily habit app I built for my own Chinese study: today’s lesson, writing practice, grammar, and vocabulary in one place, with Vietnamese explanations.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">HTML · Vercel</span>
+							<a class="pg-link" href="https://chineselearning-kohl.vercel.app" target="_blank" rel="noopener">Open app <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card" data-category="testing">
+					<div class="pg-cover pg-cover--blue" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">Lt<span class="accent">.</span></span>
+							<span class="pg-cover__path">linhtran5399 / portfolio</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--blue">Testing repo</span>2026</p>
+						<h3 class="pg-card__title serif">This portfolio, design-to-code</h3>
+						<p class="pg-card__desc">The site you’re on. I use it to test a Figma-to-code workflow with AI: design tokens, accessibility scans, and screenshot checks against the Figma file.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">HTML · CSS · GitHub Pages</span>
+							<a class="pg-link" href="https://github.com/Linhtran5399/portfolio" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card" data-category="personal">
+					<div class="pg-cover pg-cover--orange" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">+1%</span>
+							<span class="pg-cover__path">linhtran5399 / Personal-development</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--orange">Personal</span>Oct 2026</p>
+						<h3 class="pg-card__title serif">Personal development</h3>
+						<p class="pg-card__desc">Where I keep my own learning plans and notes, structured the way I’d structure a product backlog.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">Notes · Planning</span>
+							<span class="pg-link pg-link--muted">Private repo</span>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card pg-card--open" data-category="nonprofit">
+					<div class="pg-cover pg-cover--purple" aria-hidden="true">
+						<div class="pg-cover__window pg-cover__window--dashed">
+							<span class="pg-cover__glyph serif">♡</span>
+							<span class="pg-cover__path">Your project here</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--purple">Non-profit</span>Open slot</p>
+						<h3 class="pg-card__title serif">Design help for a non-profit</h3>
+						<p class="pg-card__desc">I set aside a few hours each month for non-profits and community projects: research, a usability review, or a small product flow. If that’s you, tell me what you’re working on.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">Research · UX · UI</span>
+							<a class="pg-link" href="mailto:linhtran5399@gmail.com?subject=Non-profit%20project">Get in touch <span aria-hidden="true">→</span></a>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card" data-category="personal">
+					<div class="pg-cover pg-cover--orange" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">G-Ta</span>
+							<span class="pg-cover__path">linhtran5399 / G-Ta</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--orange">Personal</span>2021</p>
+						<h3 class="pg-card__title serif">G-Ta</h3>
+						<p class="pg-card__desc">An early static web page from when I started coding my own designs, built with plain HTML and JavaScript.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">HTML · JavaScript</span>
+							<a class="pg-link" href="https://github.com/Linhtran5399/G-Ta" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+						</div>
+					</div>
+				</li>
+
+				<li class="pg-card" data-category="personal">
+					<div class="pg-cover pg-cover--orange" aria-hidden="true">
+						<div class="pg-cover__window">
+							<span class="pg-cover__dots"><i></i><i></i><i></i></span>
+							<span class="pg-cover__glyph serif">a/s</span>
+							<span class="pg-cover__path">linhtran5399 / anotherstudio</span>
+						</div>
+					</div>
+					<div class="pg-card__body">
+						<p class="pg-card__meta"><span class="tag tag--orange">Personal</span>2021</p>
+						<h3 class="pg-card__title serif">Another Studio</h3>
+						<p class="pg-card__desc">A studio landing page I designed and coded by hand, with custom type and image layout in HTML and CSS.</p>
+						<div class="pg-card__foot">
+							<span class="pg-stack">HTML · CSS</span>
+							<a class="pg-link" href="https://github.com/Linhtran5399/anotherstudio" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+						</div>
+					</div>
+				</li>
+			</ul>
+			<p class="pg-empty" hidden>Nothing on this shelf yet.</p>
+		</section>
+
+		<section class="wrap pg-notes" aria-labelledby="notes-title">
+			<div class="more-head"><h2 id="notes-title">How I use the playground</h2><span>3 shelves</span></div>
+			<div class="more-grid">
+				<article class="more-item">
+					<p class="more-item__meta">01 · Personal projects</p>
+					<h3 class="more-item__title serif">Tools I actually use</h3>
+					<p class="more-item__desc">I build for one user first: me. Using a product every day shows me what breaks faster than any review.</p>
+				</article>
+				<article class="more-item">
+					<p class="more-item__meta">02 · Non-profit</p>
+					<h3 class="more-item__title serif">Design time for good causes</h3>
+					<p class="more-item__desc">Small, scoped help for teams without a designer: one research round or one flow, done properly.</p>
+				</article>
+				<article class="more-item">
+					<p class="more-item__meta">03 · Testing repos</p>
+					<h3 class="more-item__title serif">Try it here first</h3>
+					<p class="more-item__desc">New tools and AI workflows get tested on my own repos before I bring them into a team’s process.</p>
+				</article>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<p class="footer__by">Designed + researched with ♡ by Linh Tran</p>
+		<nav class="footer__links" aria-label="Social">
+			<a href="https://www.linkedin.com/in/linhtran99/" target="_blank" rel="noopener">LinkedIn</a>
+			<a href="https://www.behance.net/linhtrandesign" target="_blank" rel="noopener">Behance</a>
+			<a href="https://github.com/Linhtran5399" target="_blank" rel="noopener">GitHub</a>
+			<a href="mailto:linhtran5399@gmail.com">Email</a>
+			<a href="https://linhtran5399.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener">Substack</a>
+		</nav>
+	</footer>
+	<script src="js/loading.js?v=20261210b" defer></script>
+	<script src="js/playground.js?v=20261218" defer></script>
+</body>
+</html>
