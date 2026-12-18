@@ -1,0 +1,418 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: project system (DESIGN-BRIEF.md, css/styles.css, Figma "Playground / Project card") · shape: Catalogue · job: try · hero: Stage · nav: site bar, shared with every page · footer: site colophon, shared · posture: restrained · surface: absolute · imagery: screenshots 1 (playwright), type stages 3 · signature: the game caught mid-run, 海 opening the first door */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a list page argues little; the hero leads with the game running, not a grid of tiles */
+/* Hallmark · finish-review: subagent · 8 findings · 6 resolved 1 partial 1 unresolved · gap: covers for Bon Bon, Gita and the fair wait on Linh's files */
+/* Hallmark · waive 78 · section heads at 32px, --fs-section · DESIGN-BRIEF.md fixes the portfolio's type scale and rules out resizing it */
+/* Hallmark · waive 7b · white paper and white card captions, --surface-bg and --white · DESIGN-BRIEF.md sets the portfolio's paper to #ffffff and the Figma project card uses white captions */
+/* Hallmark · waive 44c · the screenshot sits at the top of the featured card, its caption below · the Figma project card puts caption and action under the stage, so the hero text centres on the whole card */
+/* Hallmark · waive 81 · three type stages, Bb, Gi and Sf, in the Figma card's blue · the Bon Bon and Gita pictures live on Behance, which refuses automated fetches, so Linh adds them later */
+/* Hallmark · waive 49b · the site title wraps at 320px in the shared nav · the title is shared by every portfolio page and mobile is out of scope in DESIGN-BRIEF.md */
+/* Hallmark · waive 75 · card meta at 12px, --fs-small · the Figma project card sets meta at 12px and the brief keeps the portfolio scale */
+
+/* Page tokens: the Figma "Playground / Project card" values and this page's rhythm. Shared colour, type and radius tokens live in styles.css. */
+:root {
+	--sq-card-inset: 5px;
+	--sq-stage-radius: 11px;
+	--sq-caption-pad-x: 21px;
+	--sq-caption-pad-top: 21px;
+	--sq-caption-pad-bottom: 13px;
+	--sq-caption-gap: 6px;
+	--sq-action-pad-y: 13px;
+	--sq-desc-lh: 23px;
+	--sq-meta-lh: 18px;
+	--sq-action-lh: 26px;
+	--sq-glyph: 40px;
+	--sq-glyph-lh: 48px;
+	--sq-gap-s: 120px;
+	--sq-gap: 144px;
+	--sq-col-gap: 32px;
+	--sq-hero-gap: 64px;
+	--sq-btn-h: 48px;
+	--sq-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--sq-dur: 160ms;
+	--sq-focus: var(--core-primary);
+}
+
+html,
+body {
+	overflow-x: clip;
+}
+
+/* ---------- Skip link ---------- */
+.sq-skip {
+	position: absolute;
+	left: var(--space-4);
+	top: calc(-1 * var(--space-20));
+	z-index: 20;
+	padding: var(--space-2) var(--space-4);
+	border-radius: var(--radius-sm);
+	background: var(--text-primary);
+	color: var(--white);
+}
+
+.sq-skip:focus-visible {
+	top: var(--space-4);
+	outline: 2px solid var(--sq-focus);
+	outline-offset: 2px;
+}
+
+.topnav a:focus-visible,
+.footer a:focus-visible {
+	outline: 2px solid var(--sq-focus);
+	outline-offset: 2px;
+	border-radius: var(--radius-xs);
+}
+
+/* ---------- Buttons ---------- */
+.sq-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--sq-btn-h);
+	padding: 0 var(--space-6);
+	border: 1px solid var(--text-primary);
+	border-radius: var(--radius-cta);
+	background: var(--text-primary);
+	color: var(--white);
+	font-weight: 500;
+	line-height: var(--lh-body);
+	white-space: nowrap;
+	transition: background-color var(--sq-dur) var(--sq-ease), transform var(--sq-dur) var(--sq-ease);
+}
+
+.sq-btn:hover {
+	background: var(--text-title);
+}
+
+.sq-btn:active {
+	transform: translateY(1px);
+}
+
+.sq-btn:focus-visible {
+	outline: 2px solid var(--sq-focus);
+	outline-offset: 3px;
+}
+
+.sq-btn--quiet {
+	border-color: var(--border-default);
+	background: var(--white);
+	color: var(--text-primary);
+}
+
+.sq-btn--quiet:hover {
+	border-color: var(--text-primary);
+	background: var(--white);
+}
+
+/* ---------- Hero ---------- */
+.sq-hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: center;
+	gap: var(--sq-hero-gap);
+	padding-block: var(--space-20) 0;
+}
+
+.sq-hero__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-6);
+	min-width: 0;
+}
+
+.sq-hero__head {
+	min-width: 0;
+	overflow-wrap: break-word;
+	font-size: var(--fs-display);
+	line-height: var(--lh-display);
+	color: var(--text-title);
+}
+
+.sq-hero__lede {
+	max-width: 32ch;
+	color: var(--text-secondary);
+	font-size: var(--fs-h1);
+	line-height: var(--sq-action-lh);
+}
+
+/* ---------- Project card (Figma: Playground / Project card) ---------- */
+.pcard {
+	min-width: 0;
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-bento);
+	background: var(--surface-card);
+	transition: border-color var(--sq-dur) var(--sq-ease);
+}
+
+.pcard:hover {
+	border-color: var(--text-muted);
+}
+
+.pcard__link {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: var(--sq-card-inset);
+	border-radius: var(--radius-bento);
+}
+
+.pcard__link:focus-visible {
+	outline: 2px solid var(--sq-focus);
+	outline-offset: 3px;
+}
+
+.pcard__stage {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	aspect-ratio: 315.5 / 195;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--border-alt);
+	border-radius: var(--sq-stage-radius);
+	background: var(--tag-blue-bg);
+}
+
+.pcard__stage--shot {
+	aspect-ratio: 16 / 9;
+	background: var(--text-title);
+	color: var(--white);
+}
+
+.pcard__stage--shot img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pcard__glyph {
+	font-size: var(--sq-glyph);
+	line-height: var(--sq-glyph-lh);
+	color: var(--text-primary);
+}
+
+.pcard__path {
+	padding-inline: var(--space-4);
+	color: var(--tag-blue-fg);
+	font-size: var(--fs-small);
+	line-height: var(--space-4);
+	text-align: center;
+}
+
+.pcard__caption {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--sq-caption-gap);
+	padding: var(--sq-caption-pad-top) var(--sq-caption-pad-x) var(--sq-caption-pad-bottom);
+	background: var(--white);
+}
+
+.pcard__title {
+	min-width: 0;
+	overflow-wrap: break-word;
+	font-size: var(--fs-h1);
+	line-height: var(--space-6);
+	color: var(--text-primary);
+}
+
+.pcard__desc {
+	max-width: 60ch;
+	color: var(--text-secondary);
+	line-height: var(--sq-desc-lh);
+}
+
+.pcard__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+	list-style: none;
+	color: var(--text-secondary);
+	font-size: var(--fs-small);
+	line-height: var(--sq-meta-lh);
+}
+
+.pcard__action {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--sq-action-pad-y) var(--sq-caption-pad-x);
+	border-top: 1px solid var(--border-alt);
+	border-radius: 0 0 var(--sq-stage-radius) var(--sq-stage-radius);
+	background: var(--white);
+	color: var(--text-primary);
+	font-weight: 500;
+	line-height: var(--sq-action-lh);
+}
+
+.pcard__arrow {
+	flex: none;
+	color: var(--text-secondary);
+	transition: transform var(--sq-dur) var(--sq-ease), color var(--sq-dur) var(--sq-ease);
+}
+
+.pcard__link:hover .pcard__arrow,
+.pcard__link:focus-visible .pcard__arrow {
+	color: var(--core-primary);
+	transform: translateX(3px);
+}
+
+/* Featured size: larger type stage, same parts */
+.pcard--featured .pcard__title {
+	font-size: var(--fs-lead);
+	line-height: var(--space-6);
+}
+
+/* ---------- Sections ---------- */
+.sq-section {
+	padding-block: var(--sq-gap-s) 0;
+}
+
+.sq-nonprofit {
+	padding-block: var(--sq-gap) var(--sq-gap-s);
+}
+
+.sq-head__title {
+	scroll-margin-top: var(--space-20);
+}
+
+.sq-head {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: baseline;
+	gap: var(--sq-col-gap);
+	margin-bottom: var(--space-10);
+}
+
+.sq-head__title {
+	min-width: 0;
+	overflow-wrap: break-word;
+	font-size: var(--fs-section);
+	line-height: var(--lh-h2);
+	color: var(--text-title);
+}
+
+.sq-head__line {
+	max-width: 60ch;
+	color: var(--text-secondary);
+	font-size: var(--fs-h1);
+	line-height: var(--sq-action-lh);
+}
+
+.sq-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--sq-col-gap);
+}
+
+/* Non-profit: the card beside what the folder holds */
+.sq-split {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: end;
+	gap: var(--sq-hero-gap);
+}
+
+.sq-split__lead {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-10);
+	min-width: 0;
+}
+
+.sq-list {
+	list-style: none;
+	border-top: 1px solid var(--border-default);
+}
+
+.sq-list li {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: baseline;
+	gap: var(--sq-col-gap);
+	padding-block: var(--space-6);
+	border-bottom: 1px solid var(--border-default);
+}
+
+.sq-list__name {
+	font-size: var(--fs-lead);
+	line-height: var(--lh-body);
+	color: var(--text-primary);
+}
+
+.sq-list__note {
+	color: var(--text-secondary);
+}
+
+/* Testing repos: the one band */
+.sq-band {
+	padding-block: var(--space-20);
+	background: var(--surface-card);
+	border-top: 1px solid var(--border-default);
+}
+
+.sq-band__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-6);
+}
+
+.sq-band .sq-head__line {
+	margin-top: var(--space-2);
+	color: var(--text-primary);
+}
+
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 60rem) {
+	.sq-hero__grid,
+	.sq-head,
+	.sq-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sq-hero__grid {
+		min-height: 0;
+		gap: var(--space-10);
+		padding-block: var(--space-10) 0;
+	}
+
+	.sq-split {
+		gap: var(--space-10);
+	}
+
+	.sq-head {
+		gap: var(--space-2);
+	}
+}
+
+@media (max-width: 40rem) {
+	.sq-grid,
+	.sq-list li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sq-list li {
+		gap: var(--space-1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sq-btn,
+	.pcard,
+	.pcard__arrow {
+		transition: none;
+	}
+
+	.pcard__link:hover .pcard__arrow,
+	.pcard__link:focus-visible .pcard__arrow,
+	.sq-btn:active {
+		transform: none;
+	}
+}

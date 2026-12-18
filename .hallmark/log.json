@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "project system",
+  "axes": "editorial, light, single blue accent",
+  "hero": "Stage",
+  "nav": "site bar (shared)",
+  "footer": "site colophon (shared)",
+  "imagery": "screenshots 1 (playwright), type stages 3",
+  "photos": [],
+  "entry": "side-quests.html",
+  "fingerprint": "stage-card hero, 2-up cards, split card+rows, band",
+  "sections": [
+   "Hero (featured game card)",
+   "Grid 2-up (personal)",
+   "Split card + Rows (non-profit)",
+   "Band (testing repos)",
+   "Footer"
+  ],
+  "signature": "the game caught mid-run, 海 opening the first door",
+  "waived": [
+   "78",
+   "7b",
+   "44c",
+   "81",
+   "49b",
+   "75"
+  ],
+  "prompt": "Side quests playground page for the portfolio",
+  "date": "2026-12-18",
+  "mode": "build"
+ }
+]
