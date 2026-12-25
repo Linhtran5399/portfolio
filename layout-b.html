@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Linh Tran, layout B test</title>
+	<meta name="claude:search" content="Test version of a product designer's portfolio homepage. Visitors browse selected works and side quests in draggable colour-card carousels, open project sheets with phone clips, switch between light and dark, and visit a small house plan. Other names: portfolio layout B, homepage prototype.">
+	<meta name="robots" content="noindex">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁︎</text></svg>">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+	<link rel="stylesheet" href="css/styles.css?v=20261210b">
+	<link rel="stylesheet" href="css/layout-b.css?v=1">
+	<script>
+		(function () {
+			var d = document.documentElement;
+			d.classList.add('js');
+			try { if (localStorage.getItem('lt-mode') === 'dark') d.dataset.mode = 'dark'; } catch (e) {}
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+		})();
+	</script>
+</head>
+<body>
+	<a class="skip" href="#works">Skip to selected works</a>
+	<div class="progress" id="progress" aria-hidden="true"></div>
+	<div class="splash" id="splash" aria-hidden="true"><span>Linh</span><span>Tran</span></div>
+
+	<header class="topnav" id="top">
+		<button class="logo" id="logo" type="button" aria-label="Linh Tran, flip the logo">
+			<span class="logo__inner">
+				<span class="logo__front">Linh Tran •︎ Product designer + Researcher</span>
+				<span class="logo__back"><img src="assets/work/portrait.jpg" alt="" width="40" height="40">Hi, that’s me</span>
+			</span>
+		</button>
+		<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+		<nav class="topnav__links" id="menu" aria-label="Main">
+			<a href="#works">Work</a>
+			<a href="#side">Side quests</a>
+			<a href="#about">About</a>
+			<a href="https://drive.google.com/file/d/1SiFD5hRRn5Zo-m3cfYQbiUqQp8fXPkqI/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+		</nav>
+	</header>
+
+	<main>
+		<div class="hero-zone" id="heroZone">
+			<div class="sky" aria-hidden="true"><span class="moon"></span><i class="shoot"></i><i class="shoot"></i><i class="shoot"></i></div>
+			<section class="wrap hero">
+				<h1 class="hero__heading serif">
+					<span class="line">I’m <span class="name" id="name">Linh Tran</span>,</span>
+					<span class="line">a product designer who turns user insights into</span>
+					<span class="line accent">business growth.</span>
+				</h1>
+				<ul class="timeline">
+					<li><span class="timeline__years">2026 - Present</span><span class="timeline__company">Tasco</span><span class="timeline__role">Product Design</span></li>
+					<li><span class="timeline__years">2025 - 2026</span><span class="timeline__company"><a href="#works" data-goto="0" data-tip="See PA Insurance">Be Group</a></span><span class="timeline__role">Product Design</span></li>
+					<li><span class="timeline__years">2024 - 2025</span><span class="timeline__company"><a href="#works" data-goto="0" data-tip="See PA Insurance">Be Group</a></span><span class="timeline__role">UX Research and Design</span></li>
+					<li><span class="timeline__years">2022 - 2023</span><span class="timeline__company"><a href="#works" data-goto="2" data-tip="See Nami Futures">Nami Foundation</a></span><span class="timeline__role">Product Design</span></li>
+					<li><span class="timeline__years">2021 - 2022</span><span class="timeline__company"><a href="#works" data-goto="5" data-tip="See School Admin">Tada Innovation</a></span><span class="timeline__role">Product Designer</span></li>
+				</ul>
+			</section>
+
+			<section class="wrap" aria-label="At a glance">
+				<div class="bento">
+					<a class="bento__box bento__folder" href="#about">
+						<img src="assets/work/folder.png" alt="" width="268" height="179">
+						<span class="pill">About me</span>
+					</a>
+					<div class="bento__box bento__current">
+						<img src="assets/work/begroup-box.png" alt="Currently at @BeGroup, with illustrations of Be drivers" width="552" height="179">
+					</div>
+					<div class="bento__box bento__portrait">
+						<img src="assets/work/portrait.jpg" alt="Portrait of Linh Tran" width="268" height="334">
+						<a class="btn-dark" href="#works">View Work</a>
+					</div>
+					<div class="bento__box bento__stat"><strong>4</strong><span>years of design<br>experience</span></div>
+					<div class="bento__box bento__desc">
+						<p>Helping increase conversion, retention, and engagement through <strong>Fintech, Lending, Crypto, and Consumer products</strong><br><strong>wherever the problem is worth solving.</strong></p>
+					</div>
+				</div>
+			</section>
+			<svg class="bird" id="bird" viewBox="0 0 64 48" aria-hidden="true"></svg>
+		</div>
+
+		<p class="sr-only" id="rowKeys">Use the left and right arrow keys to browse, or Tab to reach each card. Press Enter to open it.</p>
+
+		<section class="row" id="works" aria-labelledby="worksTitle">
+			<div class="row__head"><h2 class="serif" id="worksTitle">Selected <span class="accent">works</span></h2><div class="bars" role="group" aria-label="Selected works"></div></div>
+			<div class="row__view" tabindex="0" role="region" aria-roledescription="carousel" aria-labelledby="worksTitle" aria-describedby="rowKeys"></div>
+		</section>
+
+		<section class="row row--side" id="side" aria-labelledby="sideTitle">
+			<div class="row__head"><h2 class="serif" id="sideTitle">Side <span class="accent">quests</span></h2><div class="bars" role="group" aria-label="Side quests"></div></div>
+			<div class="row__view" tabindex="0" role="region" aria-roledescription="carousel" aria-labelledby="sideTitle" aria-describedby="rowKeys"></div>
+		</section>
+
+		<section class="wrap about" id="about" aria-labelledby="aboutTitle">
+			<div class="about__head">
+				<h2 class="serif" id="aboutTitle">About <span class="accent">me</span></h2>
+				<fieldset class="toggle" id="bioToggle">
+					<legend class="sr-only">Bio length</legend>
+					<label><input type="radio" name="bio" value="full" checked><span>Full bio</span></label>
+					<label><input type="radio" name="bio" value="short"><span>TL;DR</span></label>
+				</fieldset>
+			</div>
+			<div class="bio" id="bio">
+				<div class="bio__status" id="bioStatus" role="status" hidden>Summarising<i></i></div>
+				<div id="bioFull">
+					<p>I’m Linh, a Product Designer with 4 years of experience delivering user-centric solutions across consumer-facing apps and B2B CRM/SaaS products in fast-paced environments.</p>
+					<p>My work sits at the intersection of empathy and strategy. I research and analyze user needs, then translate them into intuitive, visually coherent experiences that drive real business impact.</p>
+					<p>I constantly ask why, and I don’t stop until I find an answer worth keeping. Lately, I’ve been deep in the world of AI and automation, exploring how these tools can reshape the way we design and work.</p>
+				</div>
+				<ul id="bioShort" hidden>
+					<li>4 years in product design: consumer apps and B2B SaaS.</li>
+					<li>Research first, then the interface, then the number it moved.</li>
+					<li>Currently deep in AI and automation.</li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="fan" id="outside" aria-labelledby="fanTitle">
+			<div class="row__head"><h2 class="serif" id="fanTitle">Life outside <span class="accent">the pixels</span></h2><div class="bars" role="group" aria-label="Life outside the pixels"></div></div>
+			<div class="fan__track" tabindex="0" role="region" aria-roledescription="carousel" aria-labelledby="fanTitle"></div>
+		</section>
+
+		<section class="wrap cta" id="contact" aria-label="Contact">
+			<a href="mailto:linhtran5399@gmail.com"><img src="assets/work/cta.jpg" alt="Dear potential collaborators: if something here caught your eye or sparked a thought, let’s talk!" width="1120" height="626" loading="lazy"></a>
+			<p class="cta__mail">linhtran5399@gmail.com</p>
+		</section>
+	</main>
+
+	<div class="meadow" id="meadow" aria-hidden="true"><canvas></canvas></div>
+	<footer class="footer">
+		<p class="footer__by">Designed + researched with ♡ by Linh Tran</p>
+		<nav class="footer__links" aria-label="Social">
+			<a href="https://www.linkedin.com/in/linhtran99/" target="_blank" rel="noopener">LinkedIn</a>
+			<a href="https://www.behance.net/linhtrandesign" target="_blank" rel="noopener">Behance</a>
+			<a href="https://linhtran5399.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener">Substack</a>
+		</nav>
+	</footer>
+
+	<div class="dock" id="dock" inert>
+		<div class="tip" id="tip" hidden><span>Come see my home</span><button type="button" aria-label="Dismiss home invitation">×</button></div>
+		<div class="plan" id="plan" role="group" aria-label="House plan. Choose a room to visit a section." inert></div>
+		<nav class="dock__bar" aria-label="Quick navigation">
+			<span class="dock__mark" id="dockMark" aria-hidden="true"></span>
+			<a href="#works" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Selected works</span></a>
+			<a href="#side" data-sec="side"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.8 6.4.7-4.8 4.2 1.4 6.3L12 16.8 6.4 20l1.4-6.3L3 9.5l6.4-.7z"/></svg><span>Side quests</span></a>
+			<a href="#about" data-sec="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>About</span></a>
+			<a class="dock__ext" href="https://www.linkedin.com/in/linhtran99/" target="_blank" rel="noopener"><span>LinkedIn ↗</span></a>
+			<button type="button" id="planBtn" aria-expanded="false" aria-controls="plan" aria-label="House plan"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></button>
+			<button type="button" id="soundBtn" aria-pressed="true" aria-label="Link sounds"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+			<button type="button" id="modeBtn" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+		</nav>
+	</div>
+	<div class="dock-fade" aria-hidden="true"></div>
+
+	<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+		<div class="sheet__panel">
+			<button class="sheet__grip" type="button" aria-label="Close project" title="Drag down or click to close"></button>
+			<button class="sheet__x" type="button" aria-label="Close project">×</button>
+			<div class="sheet__body" id="sheetBody"></div>
+			<button class="sheet__nav sheet__nav--prev" type="button" aria-label="Previous project">←</button>
+			<button class="sheet__nav sheet__nav--next" type="button" aria-label="Next project">→</button>
+		</div>
+	</dialog>
+
+	<dialog class="call" id="call" aria-label="Simulated call from Linh Tran">
+		<div class="call__in">
+			<div class="call__pill">
+				<img src="assets/work/portrait.jpg" alt="" width="56" height="56">
+				<p><small>Incoming call</small><b>Linh Tran</b></p>
+				<button type="button" class="call__no" aria-label="Decline"><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2.5 2.8-3.5-1.3v-2.6a11 11 0 0 0-6 0v2.6l-3.5 1.3z"/></svg></button>
+				<button type="button" class="call__yes" aria-label="Accept"><svg viewBox="0 0 24 24"><path d="M6 3l3.5 1 1 4-2.2 1.7a12 12 0 0 0 6 6L16 13.5l4 1 1 3.5c0 1.7-1.3 3-3 3A15 15 0 0 1 3 6c0-1.7 1.3-3 3-3z"/></svg></button>
+			</div>
+			<p class="call__note">Not a real phone call, just a small surprise. Go on, pick up.</p>
+		</div>
+		<div class="call__msg" hidden>
+			<p>Hi, it’s Linh. You made it all the way down here! I’m open to new opportunities, so if something clicked, write to me at <a href="mailto:linhtran5399@gmail.com">linhtran5399@gmail.com</a></p>
+			<button type="button" class="call__no" aria-label="Hang up">×</button>
+		</div>
+	</dialog>
+
+	<script src="js/layout-b.js?v=1"></script>
+</body>
+</html>
